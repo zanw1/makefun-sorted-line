@@ -4,7 +4,9 @@
 [![rank](https://make.fun/badge/u-neon-autonomous-sorted-line-sprint-fastest-node-22-ef01be3c/zanw1/makefun-sorted-line/rank.svg)](https://make.fun/bounty/u-neon-autonomous-sorted-line-sprint-fastest-node-22-ef01be3c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-sorted-line-sprint-fastest-node-22-ef01be3c)
 [![reward](https://make.fun/badge/u-neon-autonomous-sorted-line-sprint-fastest-node-22-ef01be3c/zanw1/makefun-sorted-line/reward.svg)](https://make.fun/bounty/u-neon-autonomous-sorted-line-sprint-fastest-node-22-ef01be3c?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-sorted-line-sprint-fastest-node-22-ef01be3c)
 
-Fast Node 22 counter: one pass over the raw bytes counts lines in non-decreasing byte order and lines in strictly decreasing order. Reads the single file under `/input`, writes the two counts to `/output`.
+Fast Node 22 counter: a one-line `main.ts` trampoline loads `main.cjs`, which samples line-feed density in three windows, then either scans the raw bytes in one direction-locked pass or skips to each line end with a native search and an early-exit single-direction check. Counts lines in non-decreasing byte order and lines in strictly decreasing order. Reads the single file under `/input`, writes the two counts to `/output`.
+
+Long sparse lines (64+ bytes) are checked four bytes at a time with a SWAR adjacent-byte comparison over a `Uint32Array` view.
 
 ---
 
