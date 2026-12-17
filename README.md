@@ -7,6 +7,8 @@
 Fast Node 22 counter: a one-line `main.ts` trampoline loads `main.cjs`, which samples line-feed density in three small windows, then either scans the raw bytes in one direction-locked pass or skips to each line end with a native search and an early-exit single-direction check. Counts lines in non-decreasing byte order and lines in strictly decreasing order. Reads the single file under `/input`, writes the two counts to `/output`.
 
 Long sparse lines (64+ bytes) first pass an eight-byte scalar guard, then are checked four bytes at a time with a SWAR adjacent-byte comparison over a `Uint32Array` view in a separate verifier function. The optimizing compiler is disabled up front: for a single short scan, baseline compilation is cheaper than paying for TurboFan.
+After the synchronous write completes, the process exits immediately instead of paying event-loop teardown.
+Empty lines count toward both totals; a one-byte line counts only as non-decreasing.
 
 ---
 

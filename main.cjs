@@ -41,3 +41,4 @@ return lf<=76?S(b):D(b)}
 const I=process.env.MAKEFUN_INPUT_DIR||'/input',O=process.env.MAKEFUN_OUTPUT_DIR||'/output';
 const nm=fs.readdirSync(I)[0];
 fs.writeFileSync(O+'/'+nm.slice(0,-2)+'out',C(fs.readFileSync(I+'/'+nm)));
+process.exit(0);
