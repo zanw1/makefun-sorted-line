@@ -1,3 +1,4 @@
+require('node:v8').setFlagsFromString('--no-opt');
 const fs=require('node:fs');
 function D(b){let nd=0,sd=0,i=0,c;const n=b.length;
 while(i<n){if(b[i]===10){nd++;sd++;i++;continue}
