@@ -1,4 +1,3 @@
-require('node:v8').setFlagsFromString('--no-opt');
 const fs=require('node:fs');
 function D(b){let nd=0,sd=0,i=0,c;const n=b.length;
 while(i<n){if(b[i]===10){nd++;sd++;i++;continue}
@@ -32,12 +31,14 @@ if(ok&&L>=64)ok=W(b,i,e,d);
 if(d)sd+=ok;else nd+=ok}
 s=e+1}
 return nd+' '+sd}
+// Route only near-line-free inputs to the sparse SWAR path; the dense
+// direction-locked pass wins everywhere else on Node 22 cold starts.
 function C(b){const n=b.length;if(n<16384)return D(b);
 let lf=0;const w=1024,m=(n>>1)-512,t=n-w;
 for(let i=0;i<w;i++)if(b[i]===10)lf++;
-if(lf<=76)for(let i=m;i<m+w;i++)if(b[i]===10)lf++;
-if(lf<=76)for(let i=t;i<n;i++)if(b[i]===10)lf++;
-return lf<=76?S(b):D(b)}
+if(lf<=2)for(let i=m;i<m+w;i++)if(b[i]===10)lf++;
+if(lf<=2)for(let i=t;i<n;i++)if(b[i]===10)lf++;
+return lf<=2?S(b):D(b)}
 const I=process.env.MAKEFUN_INPUT_DIR||'/input',O=process.env.MAKEFUN_OUTPUT_DIR||'/output';
 const nm=fs.readdirSync(I)[0];
 fs.writeFileSync(O+'/'+nm.slice(0,-2)+'out',C(fs.readFileSync(I+'/'+nm)));
